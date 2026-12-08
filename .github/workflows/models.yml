@@ -1,0 +1,42 @@
+name: Modèles
+
+# Convertit les modèles OPUS-MT et les publie dans la release « v1 » (dépôt public : pas de minutes
+# décomptées). Lancé à la main (Actions › Modèles › Run workflow) ou par un changement de l'outil.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/build_models.py', '.github/workflows/models.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Outils de conversion
+        timeout-minutes: 15
+        run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install ctranslate2 transformers sentencepiece sacremoses huggingface_hub
+      - name: Conversion
+        run: python tools/build_models.py work
+      - name: Release v1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1 >/dev/null 2>&1 || gh release create v1 --title "Modèles v1" --notes "Modèles OPUS-MT convertis pour CTranslate2 (int8). Origine et licences : README.md ; chaque zip contient LICENSE.txt, NOTICE.txt et MODEL_CARD.md."
+          gh release upload v1 work/dist/* --clobber
+      - name: models.json dans le dépôt
+        run: |
+          cp work/dist/models.json models.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add models.json
+          git diff --cached --quiet || (git commit -m "models.json : tailles et empreintes de la release v1 [skip ci]" && git push)
