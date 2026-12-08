@@ -3,7 +3,7 @@
 Outil de développement : pip install ctranslate2 transformers sentencepiece torch sacremoses
 Usage : python tools/build_models.py <dossier de travail>
 """
-import hashlib, json, os, re, shutil, subprocess, sys, urllib.request, zipfile
+import hashlib, json, os, shutil, subprocess, sys, zipfile
 
 # paire -> (modèle Helsinki-NLP, licence, jetons de langue {"": défaut, variante: jeton})
 MODELS = {
@@ -22,14 +22,12 @@ MODELS = {
     'en-tr': ('opus-mt-tc-big-en-tr', 'cc-by-4.0', {}),
     'en-zh': ('opus-mt-en-zh', 'apache-2.0', {'': '>>cmn_Hans<<', 'Hant': '>>cmn_Hant<<'}),
 }
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Textes des licences, gardés dans licenses/ (apache.org refuse les téléchargements par script).
 LICENSES = {
-    'apache-2.0': ('https://www.apache.org/licenses/LICENSE-2.0.txt', 'Apache License 2.0'),
-    'cc-by-4.0': ('https://creativecommons.org/licenses/by/4.0/legalcode.txt', 'CC BY 4.0'),
+    'apache-2.0': ('Apache-2.0.txt', 'Apache License 2.0'),
+    'cc-by-4.0': ('CC-BY-4.0.txt', 'CC BY 4.0'),
 }
-
-def fetch(url):
-    with urllib.request.urlopen(url, timeout=60) as r:
-        return r.read()
 
 def main(work):
     from huggingface_hub import hf_hub_download
@@ -45,8 +43,8 @@ def main(work):
             shutil.copy(hf_hub_download(repo, f), os.path.join(d, 'MODEL_CARD.md' if f == 'README.md' else f))
         for variant, token in prefixes.items():
             open(os.path.join(d, 'prefix.txt' if not variant else f'prefix-{variant}.txt'), 'w').write(token + '\n')
-        url, title = LICENSES[lic]
-        open(os.path.join(d, 'LICENSE.txt'), 'wb').write(fetch(url))
+        text, title = LICENSES[lic]
+        shutil.copy(os.path.join(ROOT, 'licenses', text), os.path.join(d, 'LICENSE.txt'))
         open(os.path.join(d, 'NOTICE.txt'), 'w', encoding='utf-8').write(
             f"Modèle de traduction {pair} pour Crowbar / translation model {pair} for Crowbar\n\n"
             f"Origine / source : {repo} (https://huggingface.co/{repo}),\n"
