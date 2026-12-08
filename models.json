@@ -1,0 +1,103 @@
+{
+  "format": 1,
+  "models": {
+    "en-ar": {
+      "file": "en-ar.zip",
+      "size": 81972751,
+      "sha256": "9e07927ab83822083e352ee06f2b53924f62ff4189e59db5efec485a4fdcecca",
+      "license": "apache-2.0",
+      "source": "Helsinki-NLP/opus-mt-en-ar"
+    },
+    "en-da": {
+      "file": "en-da.zip",
+      "size": 79131282,
+      "sha256": "377875957d8b97b850781649d41a4d7eb20f45223762b3e8f89ab4030be8aefb",
+      "license": "apache-2.0",
+      "source": "Helsinki-NLP/opus-mt-en-da"
+    },
+    "en-de": {
+      "file": "en-de.zip",
+      "size": 78562575,
+      "sha256": "00d389e08375a58f8e8198b9bee6dfedba86be93e472c23b353402ff5c3a6c23",
+      "license": "cc-by-4.0",
+      "source": "Helsinki-NLP/opus-mt-en-de"
+    },
+    "en-es": {
+      "file": "en-es.zip",
+      "size": 82486908,
+      "sha256": "483a3ca07f22b0ede2098bc5338616388e2c0d253a6ce4f2ac9ac6fcc41d4724",
+      "license": "apache-2.0",
+      "source": "Helsinki-NLP/opus-mt-en-es"
+    },
+    "en-fi": {
+      "file": "en-fi.zip",
+      "size": 82505454,
+      "sha256": "eaece161a7b552de31c784ea8a1983db0e21852ebd5f56e6ee1a23a43c61205b",
+      "license": "apache-2.0",
+      "source": "Helsinki-NLP/opus-mt-en-fi"
+    },
+    "en-fr": {
+      "file": "en-fr.zip",
+      "size": 79362269,
+      "sha256": "f0949be10e504bc6c7dab447f22d632181bb23bdfda8f84fe5d85303f1eb36f7",
+      "license": "apache-2.0",
+      "source": "Helsinki-NLP/opus-mt-en-fr"
+    },
+    "en-it": {
+      "file": "en-it.zip",
+      "size": 90965080,
+      "sha256": "846d1fde97d2a25b9cd305d4dc0b51f5937a03cc256c46a4028ce4de52a07352",
+      "license": "apache-2.0",
+      "source": "Helsinki-NLP/opus-mt-en-it"
+    },
+    "en-nl": {
+      "file": "en-nl.zip",
+      "size": 83575237,
+      "sha256": "59c081bfd4fa63c6d6f27043b6997b880bb1dcb5f212ffc34e2cd0290c11e22e",
+      "license": "apache-2.0",
+      "source": "Helsinki-NLP/opus-mt-en-nl"
+    },
+    "en-pt": {
+      "file": "en-pt.zip",
+      "size": 238288393,
+      "sha256": "477026d8dbb5bb34c5fe714f5fb62270ca5070e720b68bfb191a0269dd27fbd3",
+      "license": "cc-by-4.0",
+      "source": "Helsinki-NLP/opus-mt-tc-big-en-pt"
+    },
+    "en-ru": {
+      "file": "en-ru.zip",
+      "size": 82473993,
+      "sha256": "78e70a42112d06043bb1ebb34de9472dc5e716ec41b380b3b2fb8b72c2a74ce7",
+      "license": "apache-2.0",
+      "source": "Helsinki-NLP/opus-mt-en-ru"
+    },
+    "en-sv": {
+      "file": "en-sv.zip",
+      "size": 77752585,
+      "sha256": "b6842a238bf953c98c2d514e1cb7bf59cdf95d7aa658b8484adaa22b8b1b21fd",
+      "license": "apache-2.0",
+      "source": "Helsinki-NLP/opus-mt-en-sv"
+    },
+    "en-tr": {
+      "file": "en-tr.zip",
+      "size": 240748834,
+      "sha256": "7d97e816d43073c194e2fbd8511af9d66cbbcfa55b9d475b7efaae7bf388641f",
+      "license": "cc-by-4.0",
+      "source": "Helsinki-NLP/opus-mt-tc-big-en-tr"
+    },
+    "en-zh": {
+      "file": "en-zh.zip",
+      "size": 82498655,
+      "sha256": "c41c4af26c3b47d7c5c6cb6870150c882a58ef5b1318d871e6edee79aeadcad5",
+      "license": "apache-2.0",
+      "source": "Helsinki-NLP/opus-mt-en-zh"
+    },
+    "ja-en": {
+      "file": "ja-en.zip",
+      "size": 80146027,
+      "sha256": "ce2fb56d9ce6e5dcad2ff22e1972784b0c9f78085d1aefe8b72fce89da331cf5",
+      "license": "apache-2.0",
+      "source": "Helsinki-NLP/opus-mt-ja-en"
+    }
+  }
+}
